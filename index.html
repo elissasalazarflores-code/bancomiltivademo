@@ -17,6 +17,8 @@
     --taquilla:#6C3FA8;
     --taquilla-light:#F1EAFB;
     --success:#1E8E5A;
+    --cinepolis:#8E1B2E;
+    --cinemex:#0E7C6B;
     --radius:16px;
     --shadow:0 10px 30px rgba(27,27,29,.08);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -134,27 +136,29 @@
   .step-card p{font-size:13px;color:var(--multiva-gray);line-height:1.5;margin:0;}
 
   .catalog{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .cine-filter{display:flex;gap:10px;justify-content:center;margin-bottom:30px;flex-wrap:wrap;}
+  .cine-chip{
+    border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px;
+    display:flex;align-items:center;gap:7px;color:var(--multiva-gray);
+  }
+  .cine-chip .sw{width:9px;height:9px;border-radius:50%;}
+  .cine-chip.active{border-color:var(--multiva-black);color:var(--multiva-black);background:var(--bg);}
+
   .catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-  .movie-card{
+  .folio-card{
     border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);
     display:flex;flex-direction:column;transition:transform .15s ease, box-shadow .15s ease;
   }
-  .movie-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
-  .poster{
-    height:150px;position:relative;display:flex;align-items:center;justify-content:center;color:#fff;
+  .folio-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+  .folio-head{
+    height:98px;position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 18px;color:#fff;
   }
-  .poster .badge{
-    position:absolute;top:10px;left:10px;background:rgba(0,0,0,.35);backdrop-filter:blur(2px);
-    font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;letter-spacing:.03em;
-  }
-  .poster .rating{
-    position:absolute;top:10px;right:10px;background:rgba(255,255,255,.9);color:var(--multiva-black);
-    font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:6px;
-  }
-  .poster svg{width:52px;height:52px;opacity:.9;}
-  .movie-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1;}
-  .movie-title{font-weight:800;font-size:15.5px;}
-  .movie-meta{font-size:12px;color:var(--multiva-gray);}
+  .folio-head .cine-name{font-weight:800;font-size:17px;letter-spacing:.01em;}
+  .folio-head .cine-sub{font-size:11px;opacity:.85;margin-top:2px;}
+  .folio-head .ic{position:absolute;right:16px;top:16px;width:26px;height:26px;opacity:.55;}
+  .folio-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  .folio-tipo{font-weight:800;font-size:15.5px;}
+  .folio-desc{font-size:12.5px;color:var(--multiva-gray);line-height:1.5;}
   .price-row{
     display:flex;align-items:center;justify-content:space-between;background:var(--bg);
     border-radius:10px;padding:10px 12px;margin-top:auto;
@@ -167,6 +171,12 @@
     font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;
   }
   .buy-btn:hover{background:var(--multiva-red);}
+
+  .redeem-note{
+    max-width:760px;margin:36px auto 0;background:var(--taquilla-light);color:var(--taquilla);
+    border-radius:14px;padding:16px 18px;font-size:13px;line-height:1.55;display:flex;gap:12px;align-items:flex-start;
+  }
+  .redeem-note .ic{width:20px;height:20px;flex:none;margin-top:1px;}
 
   .footer{border-top:1px solid var(--line);}
   .footer-inner{
@@ -182,7 +192,7 @@
   }
   .overlay.open{display:flex;}
   .modal{
-    width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#fff;border-radius:20px;
+    width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#fff;border-radius:20px;
     box-shadow:0 30px 60px rgba(0,0,0,.35);
   }
   .modal-head{
@@ -204,34 +214,22 @@
   .field-label{font-size:12.5px;font-weight:700;color:var(--multiva-gray);margin:16px 0 8px;text-transform:uppercase;letter-spacing:.03em;}
   .field-label:first-child{margin-top:0;}
 
-  .time-grid{display:flex;gap:10px;flex-wrap:wrap;}
-  .time-chip{
-    border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;font-size:13.5px;background:#fff;
+  .folio-recap{
+    display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:14px;
   }
-  .time-chip.sel{border-color:var(--multiva-red);background:#FCEBEC;color:var(--multiva-red-dark);}
-  .cinema-select{
-    border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px;width:100%;background:#fff;
-  }
+  .folio-recap .sw{width:38px;height:38px;border-radius:9px;flex:none;}
+  .folio-recap .t1{font-weight:800;font-size:14px;}
+  .folio-recap .t2{font-size:12px;color:var(--multiva-gray);}
 
-  .seat-legend{display:flex;gap:16px;font-size:11.5px;color:var(--multiva-gray);margin-bottom:12px;}
-  .seat-legend span{display:inline-flex;align-items:center;gap:6px;}
-  .lg-box{width:12px;height:12px;border-radius:3px;display:inline-block;}
-  .lg-free{background:#fff;border:1.5px solid var(--line);}
-  .lg-sel{background:var(--multiva-red);}
-  .lg-occ{background:#D8D3CE;}
-  .screen-strip{
-    text-align:center;font-size:10.5px;color:var(--multiva-gray);letter-spacing:.15em;
-    background:linear-gradient(180deg,var(--line),transparent);padding:6px 0 12px;margin-bottom:14px;border-radius:0 0 40px 40px;
+  .qty-row{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;}
+  .qty-label{font-size:13.5px;font-weight:700;}
+  .qty-ctrl{display:flex;align-items:center;gap:14px;}
+  .qty-btn{
+    width:32px;height:32px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:16px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;color:var(--multiva-black);
   }
-  .seat-map{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-width:340px;margin:0 auto;}
-  .seat{
-    aspect-ratio:1;border-radius:5px;border:1.5px solid var(--line);background:#fff;font-size:9px;
-    display:flex;align-items:center;justify-content:center;color:var(--multiva-gray);font-weight:700;
-  }
-  .seat.sel{background:var(--multiva-red);border-color:var(--multiva-red);color:#fff;}
-  .seat.occ{background:#D8D3CE;border-color:#D8D3CE;color:#fff;cursor:not-allowed;}
-  .seat-summary{margin-top:14px;font-size:13px;color:var(--multiva-gray);text-align:center;}
-  .seat-summary b{color:var(--multiva-black);}
+  .qty-btn:hover{border-color:var(--multiva-black);}
+  .qty-n{font-size:16px;font-weight:800;min-width:16px;text-align:center;}
 
   .employee-card{background:var(--bg);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center;}
   .employee-avatar{
@@ -286,14 +284,12 @@
   }
   .stub-row{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;color:var(--multiva-gray);}
   .stub-row b{color:var(--multiva-black);}
-  .folio{
-    text-align:center;font-family:monospace;font-size:19px;font-weight:800;letter-spacing:.06em;
-    background:var(--multiva-black);color:#fff;border-radius:10px;padding:12px;margin:14px 0;
+  .folio-codes{margin:14px 0;display:flex;flex-direction:column;gap:8px;}
+  .folio-code{
+    text-align:center;font-family:monospace;font-size:16px;font-weight:800;letter-spacing:.06em;
+    background:var(--multiva-black);color:#fff;border-radius:10px;padding:11px;
   }
-  .qr{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;width:108px;height:108px;margin:14px auto 4px;}
-  .qr i{background:var(--multiva-black);border-radius:1px;}
-  .qr i.off{background:transparent;}
-  .stub-foot{text-align:center;font-size:10.5px;color:var(--multiva-gray);margin-top:8px;}
+  .stub-foot{text-align:center;font-size:10.5px;color:var(--multiva-gray);margin-top:8px;line-height:1.5;}
 
   .reset-btn{
     margin-top:20px;width:100%;background:none;border:1.5px solid var(--line);border-radius:10px;
@@ -332,7 +328,7 @@
       </span>
       Powered by TaquillApp
     </div>
-    <button class="nav-cta" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver cartelera</button>
+    <button class="nav-cta" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver catálogo</button>
   </div>
 </header>
 
@@ -343,7 +339,7 @@
       Beneficio exclusivo para colaboradores
     </div>
     <h1>Ir al cine cuesta <span>menos</span> cuando trabajas en Banco Multiva.</h1>
-    <p class="lead">A través de tu Banco Multiva accedes a folios y códigos de cine con descuento preferencial, con el respaldo tecnológico y soporte de <b>TaquillApp para Empresas</b>. Simula aquí cómo se ve la experiencia.</p>
+    <p class="lead">A través de tu Banco Multiva accedes a folios y códigos de boleto de cine con descuento preferencial, canjeables en taquilla o app oficial de <b>Cinépolis</b> y <b>Cinemex</b>, con el respaldo tecnológico de <b>TaquillApp para Empresas</b>. Tú eliges la película y la función directamente en el cine al momento de canjear.</p>
     <div class="hero-ctas">
       <button class="btn-primary" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Explorar catálogo</button>
       <button class="btn-secondary" onclick="document.getElementById('como-funciona').scrollIntoView({behavior:'smooth'})">Cómo funciona</button>
@@ -356,7 +352,7 @@
       </div>
       <div>
         <div class="tt">Folio Multiva #MTV-284KX9</div>
-        <div class="ts">Válido en salas afiliadas TaquillApp</div>
+        <div class="ts">Válido en taquilla o app de Cinépolis y Cinemex</div>
       </div>
     </div>
     <div class="ticket-mini">
@@ -370,14 +366,14 @@
     </div>
     <div class="savings-badge">
       <span class="n">35%</span>
-      <span class="s">de ahorro promedio<br>por boleto</span>
+      <span class="s">de ahorro promedio<br>por folio</span>
     </div>
   </div>
 </section>
 
 <div class="stats-bar">
   <div class="stat"><div class="n">35%</div><div class="l">Descuento promedio</div></div>
-  <div class="stat"><div class="n">+400</div><div class="l">Salas participantes</div></div>
+  <div class="stat"><div class="n">2</div><div class="l">Cadenas afiliadas: Cinépolis y Cinemex</div></div>
   <div class="stat"><div class="n">100%</div><div class="l">Canje digital, sin filas</div></div>
   <div class="stat"><div class="n">24/7</div><div class="l">Disponible desde tu app</div></div>
 </div>
@@ -385,7 +381,7 @@
 <section id="como-funciona">
   <div class="section-head">
     <h2>Cómo funciona el beneficio</h2>
-    <p>Un proceso simple, integrado entre tu perfil de colaborador Multiva y la plataforma de boletaje de TaquillApp.</p>
+    <p>Un proceso simple, integrado entre tu perfil de colaborador Multiva y la plataforma de folios de TaquillApp.</p>
   </div>
   <div class="steps">
     <div class="step-card">
@@ -397,20 +393,20 @@
     <div class="step-card">
       <div class="num">2</div>
       <svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M4 7a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4V7z" stroke="currentColor" stroke-width="1.6"/></svg>
-      <h3>Elige tu función</h3>
-      <p>Explora la cartelera, selecciona sala, horario y butacas dentro de TaquillApp.</p>
+      <h3>Elige tu folio</h3>
+      <p>Selecciona la cadena (Cinépolis o Cinemex) y el tipo de boleto: general, sala premium o combo.</p>
     </div>
     <div class="step-card">
       <div class="num">3</div>
       <svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V7l7-4z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h3>Recibe tu folio</h3>
-      <p>El descuento Multiva se aplica al instante y generas tu folio o código digital.</p>
+      <h3>Recibe tu código</h3>
+      <p>El descuento Multiva se aplica al instante y generas tu folio digital, sin costo adicional.</p>
     </div>
     <div class="step-card">
       <div class="num">4</div>
       <svg class="ic" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="6" height="6" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="4" width="6" height="6" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="14" width="6" height="6" stroke="currentColor" stroke-width="1.6"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="currentColor"/></svg>
-      <h3>Canjea en sala</h3>
-      <p>Presenta tu código QR en taquilla o accede directo a sala en cines afiliados.</p>
+      <h3>Canjea en el cine</h3>
+      <p>Presenta tu código en taquilla o en la app oficial de Cinépolis/Cinemex y ahí eliges película, función y sala.</p>
     </div>
   </div>
 </section>
@@ -418,10 +414,15 @@
 <section class="catalog" id="catalogo">
   <div style="max-width:1160px;margin:0 auto;padding:50px 24px;">
     <div class="section-head">
-      <h2>Cartelera con precio Multiva</h2>
-      <p>Catálogo de muestra. Cada boleto compara el precio público contra el precio preferencial para colaboradores Multiva.</p>
+      <h2>Catálogo de folios con precio Multiva</h2>
+      <p>TaquillApp no vende boletos para una película o función específica: entrega folios/códigos de admisión que se canjean en Cinépolis o Cinemex, donde eliges la película que quieras ver.</p>
     </div>
+    <div class="cine-filter" id="cineFilter"></div>
     <div class="catalog-grid" id="catalogGrid"></div>
+    <div class="redeem-note">
+      <svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M12 22s7-4.4 7-11V5l-7-3-7 3v6c0 6.6 7 11 7 11z" stroke="#6C3FA8" stroke-width="1.6"/><path d="M9.5 12l1.8 1.8L15 10" stroke="#6C3FA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>Cada folio es de <b>admisión general</b> (no incluye película, sala ni horario predefinidos). Se canjea directamente en taquilla física o en la app/sitio oficial de la cadena correspondiente, donde el colaborador elige la película y función disponibles ese día.</div>
+    </div>
   </div>
 </section>
 
@@ -434,7 +435,7 @@
     </div>
     <div>
       Beneficios Corporativos Multiva<br>
-      Plataforma de boletaje: TaquillApp para Empresas<br>
+      Plataforma de folios: TaquillApp para Empresas<br>
       Simulación sin conexión — no se procesan pagos reales.
     </div>
   </div>
@@ -445,44 +446,31 @@
   <div class="modal">
     <div class="modal-head">
       <div>
-        <h3 id="modalTitle">Comprar boleto</h3>
+        <h3 id="modalTitle">Obtener folio</h3>
         <div class="mv" id="modalSub"></div>
       </div>
       <button class="close-btn" onclick="closeModal()">✕</button>
     </div>
     <div class="progress">
-      <i id="pg1"></i><i id="pg2"></i><i id="pg3"></i><i id="pg4"></i>
+      <i id="pg1"></i><i id="pg2"></i><i id="pg3"></i>
     </div>
     <div class="modal-body">
 
-      <div class="step active" id="stepFunc">
-        <div class="field-label">Cine</div>
-        <select class="cinema-select" id="cinemaSelect">
-          <option>Cinépolis Reforma — Sala 4</option>
-          <option>Cinemex Antara — Sala 7</option>
-          <option>Multicinemas Satélite — Sala 2</option>
-        </select>
-        <div class="field-label">Horario</div>
-        <div class="time-grid" id="timeGrid"></div>
+      <div class="step active" id="stepQty">
+        <div class="field-label">Folio seleccionado</div>
+        <div class="folio-recap" id="folioRecap"></div>
+        <div class="field-label">Cantidad de folios</div>
+        <div class="qty-row">
+          <span class="qty-label">Folios a generar</span>
+          <div class="qty-ctrl">
+            <button type="button" class="qty-btn" onclick="changeQty(-1)">−</button>
+            <span class="qty-n" id="qtyN">1</span>
+            <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
         <div class="modal-nav">
           <span></span>
-          <button class="nav-next" id="toStep2" onclick="goStep(2)" disabled>Continuar</button>
-        </div>
-      </div>
-
-      <div class="step" id="stepSeats">
-        <div class="field-label">Selecciona hasta 4 butacas</div>
-        <div class="seat-legend">
-          <span><i class="lg-box lg-free"></i>Libre</span>
-          <span><i class="lg-box lg-sel"></i>Seleccionada</span>
-          <span><i class="lg-box lg-occ"></i>Ocupada</span>
-        </div>
-        <div class="screen-strip">P A N T A L L A</div>
-        <div class="seat-map" id="seatMap"></div>
-        <div class="seat-summary" id="seatSummary">Ninguna butaca seleccionada</div>
-        <div class="modal-nav">
-          <button class="nav-back" onclick="goStep(1)">Atrás</button>
-          <button class="nav-next" id="toStep3" onclick="goStep(3)" disabled>Continuar</button>
+          <button class="nav-next" onclick="goStep(2)">Continuar</button>
         </div>
       </div>
 
@@ -502,13 +490,13 @@
         </button>
         <div class="valid-ok" id="valOk">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#1E8E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#1E8E5A" stroke-width="1.6"/></svg>
-          Beneficio válido — 35% de descuento Multiva aplicado
+          Beneficio válido — descuento Multiva aplicado
         </div>
         <div class="field-label">Resumen</div>
         <div class="order-summary" id="orderSummary"></div>
         <div class="modal-nav">
-          <button class="nav-back" onclick="goStep(2)">Atrás</button>
-          <button class="nav-next" id="toStep4" onclick="confirmPurchase()" disabled>Confirmar compra</button>
+          <button class="nav-back" onclick="goStep(1)">Atrás</button>
+          <button class="nav-next" id="toStep3" onclick="confirmPurchase()" disabled>Confirmar y generar folio</button>
         </div>
       </div>
 
@@ -517,8 +505,8 @@
           <div class="check-circle">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#1E8E5A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9.2" stroke="#1E8E5A" stroke-width="1.8"/></svg>
           </div>
-          <h3>¡Compra simulada con éxito!</h3>
-          <p>Tu folio Multiva quedó generado y disponible en TaquillApp.</p>
+          <h3>¡Folio(s) generado(s) con éxito!</h3>
+          <p>Disponibles en TaquillApp, listos para canjearse.</p>
           <div class="stub" id="stub"></div>
         </div>
         <button class="reset-btn" onclick="closeModal()">Cerrar</button>
@@ -529,84 +517,85 @@
 </div>
 
 <script>
-  const movies = [
-    {id:1, title:"Guardianes del Mañana", genre:"Acción · Aventura", rating:"B", dur:"2h 08min", badge:"Estreno", public:99, multiva:64, grad:"#7C1122,#3a0a11"},
-    {id:2, title:"Risas en Familia", genre:"Comedia", rating:"A", dur:"1h 42min", badge:null, public:85, multiva:55, grad:"#C9A227,#8a6e10"},
-    {id:3, title:"El Enigma de la Medianoche", genre:"Suspenso · Thriller", rating:"B15", dur:"1h 58min", badge:null, public:95, multiva:62, grad:"#1B1B1D,#3a3a3d"},
-    {id:4, title:"Corazones en Cancún", genre:"Romance", rating:"B", dur:"1h 51min", badge:null, public:89, multiva:58, grad:"#6C3FA8,#3f2264"},
-    {id:5, title:"Reino de Cristal", genre:"Animación · Familiar", rating:"A", dur:"1h 36min", badge:"Estreno", public:79, multiva:52, grad:"#1E8E5A,#0f4f31"},
-    {id:6, title:"Velocidad Límite", genre:"Acción", rating:"B15", dur:"2h 02min", badge:null, public:105, multiva:68, grad:"#A6192E,#560d18"},
+  const folios = [
+    {id:1, cine:"Cinépolis", tipo:"Folio General 2D", desc:"Admisión general válida para cualquier función 2D disponible en taquilla.", public:99, multiva:64, color:"var(--cinepolis)", colorDark:"#5c111e"},
+    {id:2, cine:"Cinépolis", tipo:"Folio Sala Premium", desc:"Aplica en salas 4DX, Junior o Platino, sujeto a disponibilidad y cargo diferencial de sala.", public:145, multiva:95, color:"var(--cinepolis)", colorDark:"#5c111e"},
+    {id:3, cine:"Cinépolis", tipo:"Combo Folio + Dulcería", desc:"Incluye admisión general y combo de palomitas mediano + refresco.", public:189, multiva:122, color:"var(--cinepolis)", colorDark:"#5c111e"},
+    {id:4, cine:"Cinemex", tipo:"Folio General 2D", desc:"Admisión general válida para cualquier función 2D disponible en taquilla.", public:95, multiva:62, color:"var(--cinemex)", colorDark:"#094c42"},
+    {id:5, cine:"Cinemex", tipo:"Folio Sala Premium", desc:"Aplica en salas Prime o Platino Dolby, sujeto a disponibilidad y cargo diferencial de sala.", public:139, multiva:90, color:"var(--cinemex)", colorDark:"#094c42"},
+    {id:6, cine:"Cinemex", tipo:"Combo Folio + Dulcería", desc:"Incluye admisión general y combo de palomitas mediano + refresco.", public:179, multiva:116, color:"var(--cinemex)", colorDark:"#094c42"},
   ];
 
   function pct(publicP, multivaP){ return Math.round((1 - multivaP/publicP) * 100); }
 
+  let activeCine = "Todos";
+
+  function renderFilter(){
+    const cines = ["Todos","Cinépolis","Cinemex"];
+    const sw = {Todos:"var(--multiva-black)", "Cinépolis":"var(--cinepolis)", "Cinemex":"var(--cinemex)"};
+    document.getElementById('cineFilter').innerHTML = cines.map(c=>`
+      <button type="button" class="cine-chip${activeCine===c?' active':''}" onclick="setCine('${c}')">
+        <span class="sw" style="background:${sw[c]}"></span>${c}
+      </button>
+    `).join('');
+  }
+  function setCine(c){ activeCine = c; renderFilter(); renderCatalog(); }
+
   function renderCatalog(){
     const grid = document.getElementById('catalogGrid');
-    grid.innerHTML = movies.map(m => `
-      <div class="movie-card">
-        <div class="poster" style="background:linear-gradient(155deg, ${m.grad.split(',')[0]}, ${m.grad.split(',')[1]})">
-          ${m.badge ? `<span class="badge">${m.badge}</span>` : ''}
-          <span class="rating">${m.rating}</span>
-          <svg viewBox="0 0 24 24" fill="none"><path d="M4 7a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4V7z" stroke="#fff" stroke-width="1.4"/></svg>
+    const list = activeCine==="Todos" ? folios : folios.filter(f=>f.cine===activeCine);
+    grid.innerHTML = list.map(f => `
+      <div class="folio-card">
+        <div class="folio-head" style="background:linear-gradient(155deg, ${f.color}, ${f.colorDark})">
+          <div class="cine-name">${f.cine}</div>
+          <div class="cine-sub">Folio digital de admisión</div>
+          <svg class="ic" viewBox="0 0 24 24" fill="none"><path d="M4 7a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4V7z" stroke="#fff" stroke-width="1.4"/></svg>
         </div>
-        <div class="movie-body">
-          <div class="movie-title">${m.title}</div>
-          <div class="movie-meta">${m.genre} · ${m.dur}</div>
+        <div class="folio-body">
+          <div class="folio-tipo">${f.tipo}</div>
+          <div class="folio-desc">${f.desc}</div>
           <div class="price-row">
             <div>
-              <div class="price-public">$${m.public} MXN</div>
-              <div class="price-multiva">$${m.multiva} <span style="font-size:11px;font-weight:600;color:var(--multiva-gray)">MXN</span></div>
+              <div class="price-public">$${f.public} MXN</div>
+              <div class="price-multiva">$${f.multiva} <span style="font-size:11px;font-weight:600;color:var(--multiva-gray)">MXN</span></div>
             </div>
             <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
-              <span class="discount-chip">-${pct(m.public,m.multiva)}%</span>
+              <span class="discount-chip">-${pct(f.public,f.multiva)}%</span>
             </div>
           </div>
-          <button class="buy-btn" onclick="openPurchase(${m.id})">
-            Comprar con Multiva
+          <button class="buy-btn" onclick="openPurchase(${f.id})">
+            Obtener folio con Multiva
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
       </div>
     `).join('');
   }
+  renderFilter();
   renderCatalog();
 
-  const occupied = ['A3','A4','B6','C1','C2','D8','E5','F3','B2','G7'];
-  const rows = ['A','B','C','D','E','F'];
   let state = {};
 
-  function resetState(movie){
-    state = {movie, cinema:null, time:null, seats:[], validated:false, folio:null};
-  }
-
   function openPurchase(id){
-    const movie = movies.find(m=>m.id===id);
-    resetState(movie);
-    document.getElementById('modalTitle').textContent = movie.title;
-    document.getElementById('modalSub').textContent = `${movie.genre} · ${movie.dur} · Clasificación ${movie.rating}`;
+    const folio = folios.find(f=>f.id===id);
+    state = {folio, qty:1, validated:false, codes:[]};
 
-    document.getElementById('timeGrid').innerHTML = ['13:30','16:15','19:00','21:45'].map(t=>
-      `<button type="button" class="time-chip" data-t="${t}" onclick="pickTime('${t}', this)">${t}</button>`
-    ).join('');
-    document.getElementById('toStep2').disabled = true;
+    document.getElementById('modalTitle').textContent = folio.tipo;
+    document.getElementById('modalSub').textContent = `${folio.cine} · Precio Multiva $${folio.multiva} MXN`;
 
-    const seatMap = document.getElementById('seatMap');
-    let cells = '';
-    rows.forEach(r=>{
-      for(let n=1;n<=8;n++){
-        const id = r+n;
-        const occ = occupied.includes(id);
-        cells += `<button type="button" class="seat${occ?' occ':''}" data-id="${id}" ${occ?'disabled':''} onclick="toggleSeat('${id}', this)">${id}</button>`;
-      }
-    });
-    seatMap.innerHTML = cells;
-    document.getElementById('seatSummary').textContent = 'Ninguna butaca seleccionada';
-    document.getElementById('toStep3').disabled = true;
+    document.getElementById('folioRecap').innerHTML = `
+      <span class="sw" style="background:linear-gradient(155deg, ${folio.color}, ${folio.colorDark})"></span>
+      <div>
+        <div class="t1">${folio.tipo} · ${folio.cine}</div>
+        <div class="t2">${folio.desc}</div>
+      </div>
+    `;
+    document.getElementById('qtyN').textContent = '1';
 
     document.getElementById('valOk').classList.remove('show');
     document.getElementById('valLabel').textContent = 'Validar beneficio';
     document.getElementById('validateBtn').disabled = false;
-    document.getElementById('toStep4').disabled = true;
+    document.getElementById('toStep3').disabled = true;
     document.getElementById('orderSummary').innerHTML = '';
 
     goStep(1);
@@ -618,38 +607,18 @@
   }
 
   function goStep(n){
-    ['stepFunc','stepSeats','stepEmployee','stepConfirm'].forEach((id,i)=>{
+    ['stepQty','stepEmployee','stepConfirm'].forEach((id,i)=>{
       document.getElementById(id).classList.toggle('active', i===n-1);
     });
-    [1,2,3,4].forEach(i=>{
+    [1,2,3].forEach(i=>{
       document.getElementById('pg'+i).classList.toggle('done', i<=n);
     });
-    if(n===3) buildOrderSummary();
+    if(n===2) buildOrderSummary();
   }
 
-  function pickTime(t, el){
-    state.cinema = document.getElementById('cinemaSelect').value;
-    state.time = t;
-    document.querySelectorAll('.time-chip').forEach(c=>c.classList.remove('sel'));
-    el.classList.add('sel');
-    document.getElementById('toStep2').disabled = false;
-  }
-
-  function toggleSeat(id, el){
-    const idx = state.seats.indexOf(id);
-    if(idx>-1){
-      state.seats.splice(idx,1);
-      el.classList.remove('sel');
-    } else {
-      if(state.seats.length>=4) return;
-      state.seats.push(id);
-      el.classList.add('sel');
-    }
-    const summary = document.getElementById('seatSummary');
-    summary.innerHTML = state.seats.length
-      ? `Butacas: <b>${state.seats.join(', ')}</b>`
-      : 'Ninguna butaca seleccionada';
-    document.getElementById('toStep3').disabled = state.seats.length===0;
+  function changeQty(d){
+    state.qty = Math.min(4, Math.max(1, state.qty + d));
+    document.getElementById('qtyN').textContent = state.qty;
   }
 
   function validateEmployee(){
@@ -661,24 +630,24 @@
       document.getElementById('valSpinner').classList.remove('show');
       document.getElementById('valLabel').textContent = 'Beneficio validado';
       document.getElementById('valOk').classList.add('show');
-      document.getElementById('toStep4').disabled = false;
+      document.getElementById('toStep3').disabled = false;
     }, 900);
   }
 
   function buildOrderSummary(){
-    const m = state.movie;
-    const total = m.multiva * state.seats.length;
-    const publicTotal = m.public * state.seats.length;
+    const f = state.folio;
+    const total = f.multiva * state.qty;
+    const publicTotal = f.public * state.qty;
     const saved = publicTotal - total;
     document.getElementById('orderSummary').innerHTML = `
-      <div class="order-row"><span>Función</span><b>${state.cinema} · ${state.time}</b></div>
-      <div class="order-row"><span>Butacas</span><b>${state.seats.join(', ')}</b></div>
+      <div class="order-row"><span>Folio</span><b>${f.tipo} · ${f.cine}</b></div>
+      <div class="order-row"><span>Cantidad</span><b>${state.qty}</b></div>
       <div class="order-row saved"><span>Ahorro Multiva</span><b>-$${saved} MXN</b></div>
       <div class="order-row total"><span>Total a pagar</span><b>$${total} MXN</b></div>
     `;
   }
 
-  function genFolio(){
+  function genCode(){
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let code = '';
     for(let i=0;i<6;i++) code += chars[Math.floor(Math.random()*chars.length)];
@@ -687,27 +656,23 @@
 
   function confirmPurchase(){
     if(!state.validated) return;
-    state.folio = genFolio();
-    const m = state.movie;
-    const total = m.multiva * state.seats.length;
-    const publicTotal = m.public * state.seats.length;
+    state.codes = Array.from({length: state.qty}, genCode);
+    const f = state.folio;
+    const total = f.multiva * state.qty;
+    const publicTotal = f.public * state.qty;
     const saved = publicTotal - total;
 
-    let qrCells = '';
-    for(let i=0;i<81;i++) qrCells += `<i class="${Math.random()>0.52?'':'off'}"></i>`;
-
     document.getElementById('stub').innerHTML = `
-      <div class="stub-row"><span>Película</span><b>${m.title}</b></div>
-      <div class="stub-row"><span>Función</span><b>${state.cinema} · ${state.time}</b></div>
-      <div class="stub-row"><span>Butacas</span><b>${state.seats.join(', ')}</b></div>
+      <div class="stub-row"><span>Folio</span><b>${f.tipo}</b></div>
+      <div class="stub-row"><span>Cine</span><b>${f.cine}</b></div>
+      <div class="stub-row"><span>Cantidad</span><b>${state.qty}</b></div>
       <div class="stub-row"><span>Colaborador</span><b>Juan Pérez Ramírez</b></div>
       <div class="stub-row"><span>Total pagado</span><b>$${total} MXN</b></div>
       <div class="stub-row"><span>Ahorro Multiva</span><b style="color:var(--success)">-$${saved} MXN</b></div>
-      <div class="folio">${state.folio}</div>
-      <div class="qr">${qrCells}</div>
-      <div class="stub-foot">Presenta este código QR en taquilla o en el lector de sala afiliada TaquillApp</div>
+      <div class="folio-codes">${state.codes.map(c=>`<div class="folio-code">${c}</div>`).join('')}</div>
+      <div class="stub-foot">Canjea cada código en taquilla ${f.cine} o en su app/sitio oficial, sección "Canjear código". Ahí eliges película, función y sala disponibles.</div>
     `;
-    goStep(4);
+    goStep(3);
   }
 </script>
 
