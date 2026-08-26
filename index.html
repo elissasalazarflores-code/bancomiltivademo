@@ -9,8 +9,12 @@
     --arca-red:#E2001A;
     --arca-red-deep:#C40012;
     --arca-red-darker:#8C0010;
+    --arca-red-pop:#FE2E4B;
+    --arca-brown:#6B3A26;
+    --arca-brown-deep:#4A2A1B;
     --arca-black:#1E1F1F;
     --arca-gray:#5B5B60;
+    --ink-950:#0F0E0E;
     --bg:#F7F4F2;
     --card:#FFFFFF;
     --line:#E8E1DC;
@@ -22,7 +26,10 @@
     --cinemex:#0E7C6B;
     --radius:16px;
     --shadow:0 10px 30px rgba(27,27,29,.08);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --glass-bg:rgba(255,255,255,.10);
+    --glass-bg-soft:rgba(255,255,255,.65);
+    --glass-border:rgba(255,255,255,.22);
+    font-family:"Helvetica Neue",Helvetica,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--arca-black);}
@@ -41,16 +48,27 @@
 
   header.nav{
     position:sticky;top:29px;z-index:50;
-    background:#fff;border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.68);
+    backdrop-filter:blur(16px) saturate(160%);
+    -webkit-backdrop-filter:blur(16px) saturate(160%);
+    border-bottom:1px solid rgba(255,255,255,.5);
   }
   .nav-inner{
     max-width:1160px;margin:0 auto;padding:14px 24px;
     display:flex;align-items:center;justify-content:space-between;gap:16px;
   }
   .brand-lockup{display:flex;align-items:center;gap:12px;}
-  .brand-mark{display:flex;align-items:baseline;gap:1px;font-weight:800;font-size:20px;letter-spacing:-.01em;text-transform:lowercase;white-space:nowrap;}
+  .badge-100{
+    width:32px;height:32px;border-radius:9px;flex:none;
+    background:linear-gradient(155deg,var(--arca-red),var(--arca-brown));
+    color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
+    box-shadow:0 4px 10px rgba(140,0,16,.28);
+  }
+  .badge-100 .n{font-size:12px;font-weight:800;}
+  .badge-100 .a{font-size:5.5px;font-weight:700;letter-spacing:.08em;opacity:.9;margin-top:1px;}
+  .brand-mark{display:flex;align-items:baseline;gap:1px;font-weight:800;font-size:19px;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;}
   .brand-mark .a1{color:var(--arca-red);}
-  .brand-mark .a2{color:var(--arca-black);font-weight:600;}
+  .brand-mark .a2{color:var(--arca-brown);}
   .brand-div{width:1px;height:26px;background:var(--line);}
   .brand-text{display:flex;flex-direction:column;line-height:1.05;}
   .brand-text .b2{font-size:12px;font-weight:600;color:var(--arca-gray);}
@@ -65,53 +83,67 @@
   }
   .nav-cta:hover{background:var(--arca-red-darker);}
 
+  .hero-dark{
+    position:relative;overflow:hidden;isolation:isolate;
+    background:
+      radial-gradient(60% 85% at 82% 8%, rgba(255,60,72,.55) 0%, rgba(255,60,72,0) 60%),
+      radial-gradient(65% 75% at 6% 100%, rgba(120,20,22,.55) 0%, rgba(120,20,22,0) 60%),
+      linear-gradient(160deg, #d5001a 0%, #7a0713 42%, var(--ink-950) 100%);
+  }
+  .hero-dark::before,.hero-dark::after{
+    content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:-1;
+  }
+  .hero-dark::before{width:420px;height:420px;background:rgba(255,53,80,.55);top:-160px;right:-100px;}
+  .hero-dark::after{width:380px;height:380px;background:rgba(74,2,9,.65);bottom:-180px;left:-120px;}
   .hero{
-    max-width:1160px;margin:0 auto;padding:56px 24px 40px;
+    max-width:1160px;margin:0 auto;padding:64px 24px 56px;
     display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;
   }
   .eyebrow{
-    display:inline-flex;align-items:center;gap:6px;color:var(--arca-red-deep);
+    display:inline-flex;align-items:center;gap:6px;color:var(--gold);
     font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;
   }
-  .hero h1{font-size:40px;line-height:1.12;margin:0 0 16px;letter-spacing:-.01em;}
-  .hero h1 span{color:var(--arca-red);}
-  .hero p.lead{font-size:16.5px;color:var(--arca-gray);line-height:1.6;max-width:520px;margin:0 0 26px;}
+  .hero h1{font-size:40px;line-height:1.12;margin:0 0 16px;letter-spacing:-.01em;color:#fff;}
+  .hero h1 span{color:var(--arca-red-pop);}
+  .hero p.lead{font-size:16.5px;color:rgba(255,255,255,.82);line-height:1.6;max-width:520px;margin:0 0 26px;}
+  .hero p.lead b{color:#fff;}
   .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;}
   .btn-primary{
-    background:var(--arca-red-deep);color:#fff;border:none;border-radius:12px;
-    padding:14px 22px;font-weight:700;font-size:14.5px;box-shadow:var(--shadow);
+    background:#fff;color:var(--arca-red-deep);border:none;border-radius:12px;
+    padding:14px 22px;font-weight:700;font-size:14.5px;box-shadow:0 10px 26px rgba(0,0,0,.25);
   }
-  .btn-primary:hover{background:var(--arca-red-darker);}
+  .btn-primary:hover{background:#fff0f1;}
   .btn-secondary{
-    background:#fff;color:var(--arca-black);border:1.5px solid var(--line);border-radius:12px;
+    background:var(--glass-bg);color:#fff;border:1.5px solid var(--glass-border);border-radius:12px;
     padding:14px 22px;font-weight:700;font-size:14.5px;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   }
-  .btn-secondary:hover{border-color:var(--arca-black);}
+  .btn-secondary:hover{background:rgba(255,255,255,.18);}
 
   .hero-art{
-    position:relative;background:linear-gradient(155deg,var(--arca-red) 0%,var(--arca-red-deep) 50%,#2a0306 100%);
-    border-radius:24px;padding:28px;color:#fff;overflow:hidden;box-shadow:var(--shadow);
-    min-height:300px;
-  }
-  .hero-art::after{
-    content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
-    background:rgba(255,255,255,.08);
+    position:relative;display:flex;flex-direction:column;
   }
   .ticket-mini{
-    position:relative;background:#fff;color:var(--arca-black);border-radius:14px;padding:16px;
+    position:relative;color:#fff;border-radius:14px;padding:16px;
     display:flex;gap:12px;align-items:center;margin-bottom:14px;
+    background:var(--glass-bg);border:1px solid var(--glass-border);
+    backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+    box-shadow:0 14px 30px rgba(0,0,0,.18);
   }
-  .ticket-mini .ic{width:38px;height:38px;border-radius:9px;background:var(--taquilla-light);color:var(--taquilla);display:flex;align-items:center;justify-content:center;flex:none;}
+  .ticket-mini .ic{width:38px;height:38px;border-radius:9px;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;}
+  .ticket-mini .ic svg *{stroke:#fff;}
   .ticket-mini .tt{font-weight:700;font-size:13.5px;}
-  .ticket-mini .ts{font-size:11.5px;color:var(--arca-gray);}
+  .ticket-mini .ts{font-size:11.5px;color:rgba(255,255,255,.72);}
   .savings-spotlight{
-    position:relative;text-align:center;margin-bottom:16px;padding:24px 20px 20px;border-radius:20px;
-    background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.2);
+    position:relative;text-align:center;margin-bottom:16px;padding:26px 20px 22px;border-radius:20px;
+    color:#fff;background:var(--glass-bg);border:1px solid var(--glass-border);
+    backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+    box-shadow:0 18px 40px rgba(0,0,0,.25);
   }
-  .spot-eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--arca-gray);}
-  .spot-number{font-size:64px;font-weight:900;line-height:1;letter-spacing:-.02em;margin-top:4px;color:var(--arca-red);}
+  .spot-eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:rgba(255,255,255,.75);}
+  .spot-number{font-size:64px;font-weight:900;line-height:1;letter-spacing:-.02em;margin-top:4px;color:#fff;text-shadow:0 6px 30px rgba(255,60,72,.55);}
   .spot-number span{font-size:.5em;vertical-align:top;margin-left:1px;}
-  .spot-sub{font-size:12.5px;color:var(--arca-gray);margin:8px auto 0;max-width:250px;line-height:1.45;}
+  .spot-sub{font-size:12.5px;color:rgba(255,255,255,.75);margin:8px auto 0;max-width:250px;line-height:1.45;}
 
   .stats-bar{
     max-width:1160px;margin:0 auto;padding:0 24px 50px;
@@ -190,7 +222,9 @@
     display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--arca-gray);font-size:12.5px;
   }
   .footer-inner .f-brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--arca-black);font-size:13.5px;margin-bottom:8px;}
-  .footer-mark{width:24px;height:24px;border-radius:7px;background:linear-gradient(155deg,var(--arca-red),var(--arca-red-darker));flex:none;}
+  .footer-mark{width:24px;height:24px;border-radius:7px;background:linear-gradient(155deg,var(--arca-red),var(--arca-brown));flex:none;}
+  .footer-inner .f-brand .a1{color:var(--arca-red);}
+  .footer-inner .f-brand .a2{color:var(--arca-brown);}
 
   /* Modal / purchase simulator */
   .overlay{
@@ -323,7 +357,8 @@
 <header class="nav">
   <div class="nav-inner">
     <div class="brand-lockup">
-      <div class="brand-mark"><span class="a1">arca</span>&nbsp;<span class="a2">continental</span></div>
+      <div class="badge-100"><span class="n">100</span><span class="a">AÑOS</span></div>
+      <div class="brand-mark"><span class="a1">ARCA</span><span class="a2">CONTINENTAL</span></div>
       <div class="brand-div"></div>
       <div class="brand-text">
         <span class="b2">Beneficios Corporativos</span>
@@ -339,10 +374,11 @@
   </div>
 </header>
 
-<section class="hero">
+<section class="hero-dark">
+<div class="hero">
   <div>
     <div class="eyebrow">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 6.9L21 11l-6.6 2.1L12 20l-2.4-6.9L3 11l6.6-2.1L12 2z" fill="#E2001A"/></svg>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 6.9L21 11l-6.6 2.1L12 20l-2.4-6.9L3 11l6.6-2.1L12 2z" fill="#C9A227"/></svg>
       Beneficio exclusivo para colaboradores
     </div>
     <h1>Ir al cine cuesta <span>menos</span> cuando trabajas en Arca Continental.</h1>
@@ -374,6 +410,7 @@
       </div>
     </div>
   </div>
+</div>
 </section>
 
 <div class="stats-bar">
@@ -434,7 +471,7 @@
 <footer class="footer">
   <div class="footer-inner">
     <div>
-      <div class="f-brand"><span class="footer-mark"></span> Arca Continental × TaquillApp</div>
+      <div class="f-brand"><span class="footer-mark"></span> <span class="a1">ARCA</span><span class="a2">CONTINENTAL</span>&nbsp;× TaquillApp</div>
       Concepto de demostración para presentación interna.<br>
       No representa un producto oficial en operación.
     </div>
