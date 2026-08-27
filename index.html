@@ -58,14 +58,7 @@
     display:flex;align-items:center;justify-content:space-between;gap:16px;
   }
   .brand-lockup{display:flex;align-items:center;gap:12px;}
-  .badge-100{
-    width:32px;height:32px;border-radius:9px;flex:none;
-    background:linear-gradient(155deg,var(--arca-red),var(--arca-brown));
-    color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
-    box-shadow:0 4px 10px rgba(140,0,16,.28);
-  }
-  .badge-100 .n{font-size:12px;font-weight:800;}
-  .badge-100 .a{font-size:5.5px;font-weight:700;letter-spacing:.08em;opacity:.9;margin-top:1px;}
+  .badge-100{width:34px;height:34px;flex:none;}
   .brand-mark{display:flex;align-items:baseline;gap:1px;font-weight:800;font-size:19px;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;}
   .brand-mark .a1{color:var(--arca-red);}
   .brand-mark .a2{color:var(--arca-brown);}
@@ -222,7 +215,7 @@
     display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--arca-gray);font-size:12.5px;
   }
   .footer-inner .f-brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--arca-black);font-size:13.5px;margin-bottom:8px;}
-  .footer-mark{width:24px;height:24px;border-radius:7px;background:linear-gradient(155deg,var(--arca-red),var(--arca-brown));flex:none;}
+  .footer-mark{width:22px;height:22px;flex:none;}
   .footer-inner .f-brand .a1{color:var(--arca-red);}
   .footer-inner .f-brand .a2{color:var(--arca-brown);}
 
@@ -357,7 +350,14 @@
 <header class="nav">
   <div class="nav-inner">
     <div class="brand-lockup">
-      <div class="badge-100"><span class="n">100</span><span class="a">AÑOS</span></div>
+      <svg class="badge-100" viewBox="0 0 100 100" aria-label="100 años">
+        <polygon points="8,34 24,22 24,34" fill="#D2001C"/>
+        <rect x="10" y="26" width="15" height="66" rx="6" fill="#D2001C"/>
+        <rect x="30" y="30" width="32" height="32" rx="11" fill="#D2001C"/>
+        <rect x="38" y="38" width="16" height="16" rx="5" fill="#fff"/>
+        <rect x="58" y="30" width="32" height="32" rx="11" fill="#6B3A26"/>
+        <rect x="66" y="38" width="16" height="16" rx="5" fill="#fff"/>
+      </svg>
       <div class="brand-mark"><span class="a1">ARCA</span><span class="a2">CONTINENTAL</span></div>
       <div class="brand-div"></div>
       <div class="brand-text">
@@ -471,7 +471,17 @@
 <footer class="footer">
   <div class="footer-inner">
     <div>
-      <div class="f-brand"><span class="footer-mark"></span> <span class="a1">ARCA</span><span class="a2">CONTINENTAL</span>&nbsp;× TaquillApp</div>
+      <div class="f-brand">
+        <svg class="footer-mark" viewBox="0 0 100 100" aria-label="100 años">
+          <polygon points="8,34 24,22 24,34" fill="#D2001C"/>
+          <rect x="10" y="26" width="15" height="66" rx="6" fill="#D2001C"/>
+          <rect x="30" y="30" width="32" height="32" rx="11" fill="#D2001C"/>
+          <rect x="38" y="38" width="16" height="16" rx="5" fill="#fff"/>
+          <rect x="58" y="30" width="32" height="32" rx="11" fill="#6B3A26"/>
+          <rect x="66" y="38" width="16" height="16" rx="5" fill="#fff"/>
+        </svg>
+        <span class="a1">ARCA</span><span class="a2">CONTINENTAL</span>&nbsp;× TaquillApp
+      </div>
       Concepto de demostración para presentación interna.<br>
       No representa un producto oficial en operación.
     </div>
